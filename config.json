@@ -1,0 +1,11 @@
+{
+  "site_title": "블로그 새 글 모음",
+  "site_description": "음악 블로그와 스포츠 블로그의 새 글을 요약과 함께 모아 둔 곳입니다.",
+  "google_verification": "",
+  "excerpt_length": 160,
+  "blogs": [
+    {"id": "jpopsakurazaka", "topic": "음악", "name": ""},
+    {"id": "yangon_daddy", "topic": "스포츠", "name": ""}
+  ],
+  "exclude": []
+}
