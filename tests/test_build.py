@@ -57,6 +57,8 @@ class T(unittest.TestCase):
             self.assertEqual(len(locs), 5)
             for u in locs:
                 self.assertTrue((out / u.removeprefix("https://u.github.io/r/") / "index.html").exists(), u)
+            for f in (b.ROOT / "static").iterdir():
+                self.assertEqual((out / f.name).read_bytes(), f.read_bytes())
             home = (out / "index.html").read_text("utf-8")
             self.assertIn('content="TOK"', home)
             self.assertIn("제목 &lt;b&gt; &amp; 끝", home)

@@ -153,6 +153,8 @@ def build(cfg, stored, base, out):
     base = base.rstrip("/") + "/"
     out = Path(out)
     shutil.rmtree(out, ignore_errors=True)
+    if (ROOT / "static").is_dir():
+        shutil.copytree(ROOT / "static", out)  # 구글 소유권 확인 파일 등 그대로 올릴 파일
     names = {b["id"]: b.get("name") or stored.get("names", {}).get(b["id"]) or b["id"] for b in cfg["blogs"]}
     topics = {b["id"]: b.get("topic", "") for b in cfg["blogs"]}
     labels = {i: f"{topics[i]} | {n}" if topics[i] else n for i, n in names.items()}
